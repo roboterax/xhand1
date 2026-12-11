@@ -118,6 +118,6 @@ The URDF models, STL meshes and accompanying ROS package files are distributed u
 
 ## Contact
 
-**Purchase:** [inquiry form](https://www.robotera.com/en/#/purchase) · **General inquiries:** [MKT@robotera.com](mailto:MKT@robotera.com) · **Technical support:** [support@robotera.com](mailto:support@robotera.com) · **Research collaboration:** [research@robotera.com](mailto:research@robotera.com)
+**Sales:** [inquiry form](https://www.robotera.com/en/#/purchase) · **General inquiries:** [MKT@robotera.com](mailto:MKT@robotera.com) · **Technical support:** [support@robotera.com](mailto:support@robotera.com) · **Research collaboration:** [research@robotera.com](mailto:research@robotera.com)
 
 [RobotEra on GitHub](https://github.com/roboterax) · [RobotEra website](https://www.robotera.com/) · Also see [XHAND1 Pro](https://github.com/roboterax/xhand1pro)

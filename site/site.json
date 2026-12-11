@@ -1,0 +1,74 @@
+{
+  "org": "roboterax",
+  "repo": "xhand1",
+  "title": "XHAND1 · RobotEra",
+  "lang": "en",
+  "index_label": "README.md",
+  "header_links": [
+    [
+      "Documents",
+      "index.html#documentation"
+    ],
+    [
+      "Downloads",
+      "downloads.html"
+    ],
+    [
+      "SDK manual",
+      "https://docs.cloud.robotera.com/en/manuals/XHAND-1/v4.0/"
+    ],
+    [
+      "GitHub",
+      "https://github.com/roboterax/xhand1"
+    ]
+  ],
+  "about": {
+    "description": "Fully direct-driven five-finger dexterous hand with 12 active DoF and 270° 3-D fingertip tactile sensing.",
+    "links": [
+      [
+        "SDK & developer manual",
+        "https://docs.cloud.robotera.com/en/manuals/XHAND-1/v4.0/"
+      ],
+      [
+        "Downloads (SDK · URDF · datasheet)",
+        "downloads.html"
+      ],
+      [
+        "Purchase inquiry",
+        "https://www.robotera.com/en/#/purchase"
+      ],
+      [
+        "robotera.com",
+        "https://www.robotera.com/"
+      ]
+    ],
+    "topics": [
+      "dexterous-hand",
+      "robotics",
+      "tactile-sensing",
+      "urdf",
+      "sim2real",
+      "teleoperation"
+    ]
+  },
+  "category_order": [
+    "spec",
+    "manual",
+    "faq",
+    "application",
+    "research",
+    "download"
+  ],
+  "category_names": {
+    "spec": "Specifications",
+    "manual": "Product manual",
+    "faq": "FAQ",
+    "application": "Application guides",
+    "research": "Research",
+    "download": "Downloads"
+  },
+  "sibling_sites": {
+    "xhand1pro": "https://roboterax.github.io/xhand1pro/"
+  },
+  "footer": "Beijing Xingdongjiyuan Co. Ltd. (RobotEra) · URDF models under MIT License · Documentation © RobotEra"
+}

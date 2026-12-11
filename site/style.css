@@ -1,0 +1,104 @@
+/* XHAND project pages — GitHub README style. Palette follows GitHub Primer light. */
+:root{--fg:#1f2328;--muted:#59636e;--subtle:#656d76;--border:#d1d9e0;--canvas:#f6f8fa;--accent:#0969da;--code:#eff1f3;--attention:#9a6700;--attention-bg:#fff8c5}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;color:var(--fg);background:#fff;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* header */
+.page-header{border-bottom:1px solid var(--border);background:var(--canvas);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:14px}
+.page-header .project{color:var(--fg);font-weight:600;font-size:16px;white-space:nowrap}
+.page-header .project span{font-weight:400;color:var(--subtle)}
+.header-links{font-size:13px;color:var(--subtle);text-align:right}
+.header-links a{color:var(--fg)}
+
+/* layout: document + right sidebar (GitHub repo "About" column) */
+.page-wrap{max-width:1280px;margin:24px auto 40px;padding:0 32px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:24px;align-items:start}
+.document{border:1px solid var(--border);border-radius:6px;min-width:0}
+.document-label{padding:10px 16px;border-bottom:1px solid var(--border);background:var(--canvas);border-radius:6px 6px 0 0;font:12px/1.6 ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;color:var(--subtle);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.document-label strong{color:var(--fg);font-weight:600}
+.document-label a{color:var(--accent)}
+.document-label .meta{color:var(--subtle)}
+
+.sidebar{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;font-size:14px}
+.side-box{padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--border)}
+.side-box:last-child{border-bottom:0}
+.side-box h2{font-size:16px;font-weight:600;margin:0 0 10px;border:0;padding:0}
+.side-box h3{font-size:12px;font-weight:600;color:var(--subtle);margin:12px 0 4px;text-transform:none}
+.side-box p{margin:0 0 12px;color:var(--fg)}
+.side-box ul{list-style:none;margin:0;padding:0}
+.side-box li{margin:0;padding:3px 0;line-height:1.45}
+.side-box li.current>a{color:var(--fg);font-weight:600}
+.side-box li.current{box-shadow:inset 2px 0 0 #fd8c73;padding-left:8px;margin-left:-10px}
+.side-box a.lang{text-decoration:none}.side-box a.lang:hover{border-color:var(--accent);color:var(--accent)}.side-box a.lang.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+.side-box .lang{font-size:11px;color:var(--subtle);border:1px solid var(--border);border-radius:2em;padding:0 6px;margin-left:4px;white-space:nowrap}
+.about-links li{padding:4px 0}
+.topics{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.topic{font-size:12px;font-weight:500;color:var(--accent);background:#ddf4ff;border-radius:2em;padding:0 10px;line-height:22px}
+.toc li a{color:var(--fg)}
+.toc li.l3{padding-left:14px;font-size:13px}
+.toc li a:hover{color:var(--accent)}
+
+/* markdown body (subset of github-markdown-css) */
+.markdown-body{padding:32px 40px 36px;font-size:16px;line-height:1.6;word-wrap:break-word}
+.markdown-body>*:first-child{margin-top:0!important}
+.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4,.markdown-body h5,.markdown-body h6{margin:24px 0 16px;font-weight:600;line-height:1.25}
+.markdown-body h1{font-size:2em;padding-bottom:.3em;border-bottom:1px solid var(--border)}
+.markdown-body h2{font-size:1.5em;padding-bottom:.3em;border-bottom:1px solid var(--border)}
+.markdown-body h3{font-size:1.25em}.markdown-body h4{font-size:1em}.markdown-body h5{font-size:.875em}.markdown-body h6{font-size:.85em;color:var(--subtle)}
+.markdown-body p,.markdown-body blockquote,.markdown-body ul,.markdown-body ol,.markdown-body table,.markdown-body pre,.markdown-body details{margin:0 0 16px}
+.markdown-body ul,.markdown-body ol{padding-left:2em}
+.markdown-body li+li{margin-top:.25em}
+.markdown-body li>p{margin-top:16px}
+.markdown-body ul ul,.markdown-body ol ol,.markdown-body ul ol,.markdown-body ol ul{margin:0}
+.markdown-body blockquote{padding:0 1em;color:var(--muted);border-left:.25em solid var(--border)}
+.markdown-body blockquote>:last-child{margin-bottom:0}
+.markdown-body blockquote.callout{color:var(--fg);background:var(--canvas);border-left-color:#d4a72c;padding:8px 12px;margin:8px 0;font-size:14px}
+.markdown-body hr{height:.25em;padding:0;margin:24px 0;background:var(--border);border:0}
+.markdown-body>p>img:not([width]){max-height:640px;width:auto}
+.markdown-body td{min-width:5em}
+.markdown-body td img{max-width:min(100%,280px)}
+.markdown-body td:has(blockquote.callout){min-width:12em}
+.markdown-body img{max-width:100%;height:auto;box-sizing:content-box;background:#fff;vertical-align:middle}
+.markdown-body code{font:85%/1.45 ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;background:rgba(129,139,152,.12);border-radius:6px;padding:.2em .4em;white-space:break-spaces}
+.markdown-body pre{padding:16px;overflow:auto;font-size:85%;line-height:1.45;background:var(--canvas);border-radius:6px}
+.markdown-body pre code{background:transparent;padding:0;font-size:100%;white-space:pre;border-radius:0}
+.markdown-body strong,.markdown-body b{font-weight:600}
+.table-scroll{max-width:100%;overflow-x:auto;margin:0 0 16px}
+.table-scroll>table{margin:0}
+.markdown-body table{border-spacing:0;border-collapse:collapse;max-width:100%;font-size:14px}
+.markdown-body td,.markdown-body th{padding:6px 13px;border:1px solid var(--border);vertical-align:top}
+.markdown-body th{font-weight:600;background:var(--canvas)}
+.markdown-body tr:nth-child(2n){background:#f6f8fa80}
+.markdown-body td>p:last-child{margin-bottom:0}
+.markdown-body td ul,.markdown-body td ol{margin:4px 0;padding-left:1.4em}
+/* Feishu 分栏（grid）：无边框并排 */
+.markdown-body table.grid{width:100%;table-layout:fixed;margin:8px 0 16px;font-size:inherit}
+.markdown-body table.grid>tbody>tr,.markdown-body table.grid>tr{background:none}
+.markdown-body table.grid td{border:0;padding:0 8px}
+.markdown-body table.grid td:first-child{padding-left:0}.markdown-body table.grid td:last-child{padding-right:0}
+.markdown-body table.grid img{display:block;margin:0 auto 8px}
+.markdown-body details summary{cursor:pointer;font-weight:600}
+.markdown-body .doc-video{display:block;width:auto;max-width:min(100%,640px);max-height:480px;background:#000;border:1px solid var(--border);border-radius:6px;margin:8px 0 4px}
+.markdown-body .video-name{display:block;font-size:12px;color:var(--subtle);margin-bottom:16px}
+
+/* index helpers (used from README HTML) */
+.markdown-body .note{font-size:13px;color:var(--subtle)}
+.markdown-body .hero-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:center}
+
+.page-footer{border-top:1px solid var(--border);padding:20px 0;color:var(--subtle);font-size:12px;margin-top:32px}
+
+@media(max-width:1012px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{position:static;max-height:none;order:2}}
+@media(max-width:700px){
+  body{font-size:15px}
+  .page-header{padding:12px 16px;flex-direction:column;align-items:flex-start;gap:4px}
+  .header-links{text-align:left}
+  .page-wrap{padding:0 16px;margin-top:16px}
+  .markdown-body{padding:20px 16px}
+  .markdown-body h1{font-size:1.7em}.markdown-body h2{font-size:1.35em}
+  .markdown-body table.grid,.markdown-body table.grid tbody,.markdown-body table.grid tr,.markdown-body table.grid td{display:block;width:100%!important;padding:0}
+}
+
+.markdown-body td sub{display:inline-block;font-size:11px;line-height:1.4;color:var(--subtle);word-break:break-all;vertical-align:top;margin-top:2px}

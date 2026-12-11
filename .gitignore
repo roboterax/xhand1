@@ -1,0 +1,15 @@
+# 本地构建产物
+_site/
+# 飞书原始数据 / 版本锁（含内部人员 ID）/ 内部文档 —— 不对外
+_source/
+_internal/
+sources.lock.json
+# SDK 二进制：发布到 GitHub Releases，不进 git（版本记录 sdk/versions.json、sdk/SHA256SUMS.txt 进 git）
+sdk/*.tar.gz
+sdk/*.zip
+sdk/*.whl
+sdk/*.deb
+# 暂不对外的文档附件（见 TASK.md §8 第 37 项）：XdTactiSim 触觉仿真库
+documents/attachments/*/XdTactiSim-*.zip
+.DS_Store
+__pycache__/

@@ -1,0 +1,222 @@
+[
+  {
+    "slug": "product-manual-cn",
+    "base": "product-manual",
+    "title": "XHAND1 产品使用手册",
+    "category": "manual",
+    "lang": "中文",
+    "updated": "2026-10-21",
+    "revision": 1179,
+    "nav_title": "Product user manual"
+  },
+  {
+    "slug": "faq",
+    "base": "faq",
+    "title": "Xhand 1 MH2.25 FAQ",
+    "category": "faq",
+    "lang": "中文",
+    "updated": "2026-11-27",
+    "revision": 685,
+    "nav_title": "FAQ"
+  },
+  {
+    "slug": "tactile-sensor",
+    "base": "tactile-sensor",
+    "title": "XHAND1触觉传感器说明文档",
+    "category": "application",
+    "lang": "中文",
+    "updated": "2026-11-29",
+    "revision": 843,
+    "nav_title": "Tactile sensor guide"
+  },
+  {
+    "slug": "tactile-points-to-urdf",
+    "base": "tactile-points-to-urdf",
+    "title": "传感器点应用到URDF的说明文档",
+    "category": "application",
+    "lang": "中文",
+    "updated": "2025-12-01",
+    "revision": 98,
+    "nav_title": "Tactile points → URDF"
+  },
+  {
+    "slug": "g1-integration",
+    "base": "g1-integration",
+    "title": "XHAND 1/1 Lite + G1 联合调试说明文档",
+    "category": "application",
+    "lang": "中文",
+    "updated": "2026-09-04",
+    "revision": 1733,
+    "nav_title": "Unitree G1 integration"
+  },
+  {
+    "slug": "teleop-meta-quest",
+    "base": "teleop-meta-quest",
+    "title": "Meta Quest V2.0.7",
+    "category": "application",
+    "lang": "中文",
+    "updated": "2026-05-28",
+    "revision": 990,
+    "nav_title": "Teleop · Meta Quest"
+  },
+  {
+    "slug": "teleop-avp",
+    "base": "teleop-avp",
+    "title": "AVP v1.1.5",
+    "category": "application",
+    "lang": "中文",
+    "updated": "2026-05-28",
+    "revision": 3535,
+    "nav_title": "Teleop · Apple Vision Pro"
+  },
+  {
+    "slug": "teleop-manus",
+    "base": "teleop-manus",
+    "title": "MANUS V1.2.4.4",
+    "category": "application",
+    "lang": "中文",
+    "updated": "2026-03-27",
+    "revision": 2440,
+    "nav_title": "Teleop · MANUS"
+  },
+  {
+    "slug": "research-guide",
+    "base": "research-guide",
+    "title": "XHAND 研究使用指南",
+    "category": "research",
+    "lang": "中文",
+    "updated": "2026-11-27",
+    "revision": 3,
+    "nav_title": "Research guide"
+  },
+  {
+    "slug": "faq-en",
+    "base": "faq",
+    "title": "XHAND1 MH2.25 FAQ (EN)",
+    "category": "faq",
+    "lang": "EN",
+    "updated": "2026-11-29",
+    "revision": 5,
+    "nav_title": "FAQ"
+  },
+  {
+    "slug": "tactile-sensor-en",
+    "base": "tactile-sensor",
+    "title": "XHAND1 Tactile Sensor Guide",
+    "category": "application",
+    "lang": "EN",
+    "updated": "2026-11-29",
+    "revision": 20,
+    "nav_title": "Tactile sensor guide"
+  },
+  {
+    "slug": "tactile-points-to-urdf-en",
+    "base": "tactile-points-to-urdf",
+    "title": "Applying Tactile Points to the XHAND1 URDF",
+    "category": "application",
+    "lang": "EN",
+    "updated": "2026-11-29",
+    "revision": 15,
+    "nav_title": "Tactile points → URDF"
+  },
+  {
+    "slug": "g1-integration-en",
+    "base": "g1-integration",
+    "title": "XHAND1 / 1 Lite + Unitree G1 Integration Guide",
+    "category": "application",
+    "lang": "EN",
+    "updated": "2026-11-29",
+    "revision": 15,
+    "nav_title": "Unitree G1 integration"
+  },
+  {
+    "slug": "teleop-meta-quest-en",
+    "base": "teleop-meta-quest",
+    "title": "XHAND1 Meta Quest Teleoperation Guide V2.0.7",
+    "category": "application",
+    "lang": "EN",
+    "updated": "2026-11-29",
+    "revision": 76,
+    "nav_title": "Teleop · Meta Quest"
+  },
+  {
+    "slug": "teleop-avp-en",
+    "base": "teleop-avp",
+    "title": "XHAND1 Apple Vision Pro Teleoperation Guide v1.1.5",
+    "category": "application",
+    "lang": "EN",
+    "updated": "2026-11-29",
+    "revision": 81,
+    "nav_title": "Teleop · Apple Vision Pro"
+  },
+  {
+    "slug": "teleop-manus-en",
+    "base": "teleop-manus",
+    "title": "XHAND1 MANUS Pro Teleoperation Guide V1.2.4.4",
+    "category": "application",
+    "lang": "EN",
+    "updated": "2026-11-29",
+    "revision": 99,
+    "nav_title": "Teleop · MANUS"
+  },
+  {
+    "slug": "research-guide-en",
+    "base": "research-guide",
+    "title": "XHAND Research Guide",
+    "category": "research",
+    "lang": "EN",
+    "updated": "2026-11-29",
+    "revision": 3,
+    "nav_title": "Research guide"
+  },
+  {
+    "slug": "flange-drawings-en",
+    "base": "flange-drawings",
+    "title": "Flange & mounting drawings",
+    "category": "download",
+    "lang": "EN",
+    "updated": "2026-12-01",
+    "revision": null,
+    "nav_title": "Flange & mounting drawings"
+  },
+  {
+    "slug": "flange-drawings",
+    "base": "flange-drawings",
+    "title": "法兰与安装图纸",
+    "category": "download",
+    "lang": "中文",
+    "updated": "2026-12-01",
+    "revision": null,
+    "nav_title": "Flange & mounting drawings"
+  },
+  {
+    "slug": "product-manual-en",
+    "base": "product-manual",
+    "title": "XHAND1 Product User Manual",
+    "category": "manual",
+    "lang": "EN",
+    "updated": "2026-12-11",
+    "revision": null,
+    "nav_title": "Product user manual"
+  },
+  {
+    "slug": "open-datasets-en",
+    "base": "open-datasets",
+    "title": "Open Datasets for XHAND1",
+    "category": "research",
+    "lang": "EN",
+    "updated": "2026-12-10",
+    "revision": null,
+    "nav_title": "Open datasets"
+  },
+  {
+    "slug": "open-datasets",
+    "base": "open-datasets",
+    "title": "XHAND1 开源数据集",
+    "category": "research",
+    "lang": "中文",
+    "updated": "2026-12-10",
+    "revision": null,
+    "nav_title": "Open datasets"
+  }
+]

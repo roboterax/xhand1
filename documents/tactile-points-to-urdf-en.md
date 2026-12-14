@@ -31,7 +31,7 @@ Put the following files in the same directory:
 - `points_t30_transformed.json` - T30 sensor point data
 
   📎 [points_t30_transformed.json](<attachments/tactile-points-to-urdf-en/points_t30_transformed.json>) (0.0 MB)
-- `xhand_right.urdf` - URDF model file🔗 Download: 📎 [XHAND1_URDF_MH2.25_20261118_MIT.zip](../downloads/XHAND1_URDF_MH2.25_20261118_MIT.zip)
+- `xhand_right.urdf` - URDF model file 🔗 Download: [XHAND1_URDF_MH2.25_20261118_MIT.zip](../downloads/XHAND1_URDF_MH2.25_20261118_MIT.zip) (version MH2.25, 2026-11-18)
 
 #### Step 2: Run the Script
 

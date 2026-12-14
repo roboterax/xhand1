@@ -126,9 +126,7 @@ How to add tactile points to the URDF: [Applying Tactile Points to the XHAND1 UR
 
 For convenient use in simulation, we provide a colored XHAND1 URDF model.
 
-🔗 Download: 📎 [XHAND1_URDF_MH2.25_20261118_MIT.zip](../downloads/XHAND1_URDF_MH2.25_20261118_MIT.zip)
-
-🆕 **Latest URDF**: get it from the GitHub project page [https://github.com/roboterax/xhand1](https://github.com/roboterax/xhand1) (V1.3 above is kept for reference).
+🔗 Download: [XHAND1_URDF_MH2.25_20261118_MIT.zip](../downloads/XHAND1_URDF_MH2.25_20261118_MIT.zip) (version MH2.25, 2026-11-18, MIT license; also on the Downloads page of the GitHub project [https://github.com/roboterax/xhand1](https://github.com/roboterax/xhand1))
 
 
 ## Physical and Simulation Properties

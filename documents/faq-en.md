@@ -33,6 +33,14 @@
 
 [A] Up to 8 kg (vertical grasp of a 5 cm diameter water bottle).
 
+**[Q] What is the control frequency of XHAND1?**
+
+[A] The whole-hand control frequency (including tactile data) is 83 Hz. Commands from the host to the hand over EtherCAT are sent at 1000 Hz; 83 Hz is the closed-loop refresh rate of the whole hand, i.e. the hand needs about 12 ms to poll all joint and tactile data once.
+
+**[Q] If I control only one joint, can the control frequency exceed 83 Hz?**
+
+[A] Not at present. The SDK and the host interface send control commands for the whole hand in one packet, so a single joint is refreshed at 83 Hz just like the whole hand. A high-speed mode for single joints is not available yet. If you need a higher control frequency, contact us for an evaluation.
+
 ## 2. Installation and Debugging
 
 **[Q] Which robot-arm adapter flanges are available for XHAND1?**

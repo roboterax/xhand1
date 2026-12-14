@@ -1,5 +1,18 @@
 # XHAND1 产品使用手册
 
+## **零、版本概述** 
+
+| 版本 | 日期 | 修订记录 |
+|-|-|-|
+| v1.0 | 9.6 | 第一个完整版本 |
+| v1.1 | 10.15 | spec更新额定负载 |
+| V2.0 | 2024/10/15 |  |
+| V3.0 | 2025/12/03 |  |
+| V4.0 | 2026/04/29 | 增加CANFD数据链路层、应用层协议内容 |
+| V4.1 | 2026/12/10 | 增加 4.2.3 控制模式说明：位置模式与串级（串联）模式的控制结构、默认参数及与 MIT 模式的对应关系 |
+| V4.2 | 2026/12/14 | 参数更新：最大电流改为 5A@24V, 120W，新增电源适配器 48V, 3.34A, 180W MAX；食指侧摆改为 -10°\~10°，大拇指关节 0 改为 0°\~105°、关节 1 改为 -40°\~90°，关节角度示意图同步；修正错别字 |
+
+
 ## **一、产品概要**
 
 ### **1.1 产品描述**
@@ -8,7 +21,7 @@
 
 星动XHAND1的每个手指都配备了一个高分辨率（超过100点）的触觉阵列传感器，能够提供精确的三维力触觉和温度信息。它能够感知切向力、物体边缘和形状、硬度以及温度，从而与外界环境进行更加精确的交互。同时，星动XHAND1还具备强大的抓握力，单手最大抓握力可达80N，最大负载可达25kg。这使得其能够胜任从精细化操作到重物搬运的多样化任务，适应多种复杂的应用场景。
 
-![图片展示了星动XHAND1产品与人类手的对比。左侧是星动XHAND1，其外观为白色，手部各关节处有黑色部件，手背中部有“X-HAND”标识。右侧是人类手，手掌向上。该图片位于介绍星动XHAND1产品概要的章节中，直观呈现了星动XHAND1的外观形态，与上下文对星动XHAND1具备高分辨率触觉阵列传感器、提供三维力触觉和温度信息、具备强大抓握力等内容相呼应，帮助读者更好地理解其特点。](images/product-manual-cn/GwpYbM0DpoqwcVxWrpWc24oHnrc.png)
+![这张实拍图直观展示了星动XHAND1灵巧假手与真人手掌的同框对比效果，左侧的XHAND1机械假手以白黑撞色的简约造型呈现，手掌外壳印有醒目的"XHAND"标识，每根手指的关节部位都设置有黑色的传动活动结构，整体形态高度仿真人手，该图用于辅助产品概要内容的展示，清晰体现这款仿生灵巧手的外观设计与真人手掌的尺寸参照关系，直观呈现它贴近人手形态的产品特征。](images/product-manual-cn/GwpYbM0DpoqwcVxWrpWc24oHnrc.png)
 
 ### **1.2 产品特点**
 
@@ -24,15 +37,6 @@
 - 远程遥操作: 免费提供Apple Vision Pro遥操作，收费提供Meta远程操作支持，以及Manus Pro手套。 
 - 嵌入式系统开发: 配备标准的上位机评估应用程序，支持客户调试和嵌入式系统研发。
 
-## **二、版本概述** 
-
-| 版本 | 日期 | 修订记录 |
-|-|-|-|
-| v1.0 | 9.6 | 第一个完整版本 |
-| v1.1 | 10.15 | spec更新额定负载 |
-| V2.0 | 2024/10/15 |  |
-| V3.0 | 2025/12/03 |  |
-| V4.0 | 2026/04/29 | 增加CANFD数据链路层、应用层协议内容 |
 
 ## **三、技术规格**
 
@@ -59,14 +63,14 @@
 
 ### **3.2 尺寸和动力学**
 
-<table class="grid"><tr><td width="59%" valign="top"><img src="images/product-manual-cn/Jk9kbabMaoi95ixVzgEcOh1gnHh.png" alt="图片展示了XHAND1机械臂的三视图及部分细节。左侧为俯视图，显示机械臂手部结构，标注有“8 x Φ3.4”等信息。中间为侧视图，标注了机械臂各部分尺寸，如42.86mm、55.80mm等。右侧为仰视图，标注了47mm、206.38mm等尺寸。底部还有机械臂末端的俯视图，标注了φ50.00mm、φ38.00mm等尺寸。该图与文档中“技术规格 - 尺寸和动力学”部分对应，直观呈现了机械臂的尺寸参数。"></td><td width="41%" valign="top"><img src="../media/joint-range-cn.png" alt="XHAND1 各关节角度范围：四指 0°~110°，大拇指弯曲 -60°~90° 和 0°~90°，大拇指旋转 0°~90°，食指侧摆 -10°~10°"></td></tr></table>
+<table class="grid"><tr><td width="59%" valign="top"><img src="images/product-manual-cn/Jk9kbabMaoi95ixVzgEcOh1gnHh.png" alt="这是XHAND1仿生灵巧手的工程尺寸图纸，展示了该灵巧手的多个视角结构与关键外形参数。正视图中标注手掌主体宽度为93.61，手掌底部的安装孔标注为8×φ3.4、另有深度2的φ6沉孔结构，局部放大图标注该部位对应尺寸13、5。侧视图标注该灵巧手总高度为206.38，对应指段长度分别为42.86、55.80，手掌侧部厚度参数为47。局部细节图标注手掌接口部位的外径为φ50.00、内径为φ38.00，直观呈现该产品的结构与尺寸规格，和后续表格内的关节参数形成完整的技术规格说明。"></td><td width="41%" valign="top"><img src="../media/joint-range-cn.png" alt="XHAND1 各关节角度范围：四指 0°~110°，大拇指弯曲 -40°~90° 和 0°~90°，大拇指旋转 0°~105°，食指侧摆 -10°~10°"></td></tr></table>
 
 
 | 关节/Joints | 角度/Degrees |   | 弧度/Radians |   | 备注/Notes |
 |-|-|-|-|-|-|
 |  | 小值/Min | 大值/Max | 小值/Min | 大值/Max |  |
-| 0 | 0 | 90 | 0 | 1.57 |  |
-| 1 | -60 | 90 | -1.05 | 1.57 |  |
+| 0 | 0 | 105 | 0 | 1.83 |  |
+| 1 | -40 | 90 | -0.70 | 1.57 |  |
 | 2 | 0 | 90 | 0 | 1.57 |  |
 | 3 | -10 | 10 | -0.175 | 0.175 |  |
 | 4 | 0 | 110 | 0 | 1.92 |  |
@@ -214,7 +218,7 @@ uint16_t crc16(const char *buf, int len) {
 
 以下是PDO的数据表，需2字节对齐
 
-<table><colgroup><col/><col/><col/><col/><col/></colgroup><tbody><tr><td>方向</td><td>对象</td><td>数据</td><td>类型</td><td>名称</td></tr><tr><td rowspan="18">RxPDO</td><td rowspan="18">index: 0x6001<br/>Subindex: 0</td><td>Cur_id</td><td>uint8_t</td><td>指关节ID</td></tr><tr><td>sensor_id</td><td>uint8_t</td><td>指尖压力传感器ID</td></tr><tr><td>Current_pos</td><td>float</td><td>指关节当前位置，弧度</td></tr><tr><td>Cur_torq</td><td>uint16_t</td><td>指关节实时力矩（电流）</td></tr><tr><td>raw_position</td><td>uint16_t</td><td>高12bit存储原始位置(0~4096), 低4bit存储control_mode 高位在前低位在后 </td></tr><tr><td>temperature</td><td>uint16_t</td><td>高8bit存储掌板温度 低8bit存储关节板温度</td></tr><tr><td>commboard_err</td><td>uint16_t</td><td>通信板错误码 </td></tr><tr><td>jonitboard_err</td><td>uint16_t</td><td>关节板错误码</td></tr><tr><td>tipboard_err</td><td>uint16_t</td><td>指尖板错误码</td></tr><tr><td>default5</td><td>uint16_t</td><td>保留值</td></tr><tr><td>default6</td><td>uint16_t</td><td>保留值</td></tr><tr><td>default7</td><td>uint16_t</td><td>保留值</td></tr><tr><td>FX </td><td>int8_t</td><td>指尖传感器x方向的合力值</td></tr><tr><td>FY</td><td>int8_t</td><td>指尖传感器y方向的合力值</td></tr><tr><td>FZ</td><td>uint8_t</td><td>指尖传感器z方向的合力值</td></tr><tr><td>forces[3*120]</td><td>uint8_t[3*120]</td><td>指尖传感器120个阵列点的 x、y、z方向的力值</td></tr><tr><td>temp[20]</td><td>uint8_t[20]</td><td>指尖传感器20个温度点的温度值</td></tr><tr><td>tempture</td><td>uint8_t</td><td>指尖传感器温度合值</td></tr><tr><td rowspan="11">TxPDO</td><td rowspan="11">index: 0x7001<br/>Subindex: 0</td><td>id</td><td>uint16_t</td><td>指关节ID</td></tr><tr><td>kp</td><td>int16_t</td><td>比例增益参数</td></tr><tr><td>ki</td><td>int16_t</td><td>积分系数</td></tr><tr><td>kd</td><td>int16_t</td><td>微分增益参数</td></tr><tr><td>position</td><td>float</td><td>目标位置</td></tr><tr><td>tor_max</td><td>uint16_t</td><td>指关节力矩上限</td></tr><tr><td>mode</td><td>uint16_t</td><td>指关节运动模式：（默认为3）<br/>1：并联模式<br/>2：串级模式<br/>3：位置模式</td></tr><tr><td>res0</td><td>uint16_t</td><td>保留值</td></tr><tr><td>res1</td><td>uint16_t</td><td>保留值</td></tr><tr><td>res2</td><td>uint16_t</td><td>保留值</td></tr><tr><td>res3</td><td>uint16_t</td><td>保留值</td></tr></tbody></table>
+<table><colgroup><col/><col/><col/><col/><col/></colgroup><tbody><tr><td>方向</td><td>对象</td><td>数据</td><td>类型</td><td>名称</td></tr><tr><td rowspan="18">RxPDO</td><td rowspan="18">index: 0x6001<br/>Subindex: 0</td><td>Cur_id</td><td>uint8_t</td><td>指关节ID</td></tr><tr><td>sensor_id</td><td>uint8_t</td><td>指尖压力传感器ID</td></tr><tr><td>Current_pos</td><td>float</td><td>指关节当前位置，弧度</td></tr><tr><td>Cur_torq</td><td>uint16_t</td><td>指关节实时力矩（电流）</td></tr><tr><td>raw_position</td><td>uint16_t</td><td>高12bit存储原始位置(0~4096), 低4bit存储control_mode 高位在前低位在后 </td></tr><tr><td>temperature</td><td>uint16_t</td><td>高8bit存储掌板温度 低8bit存储关节板温度</td></tr><tr><td>commboard_err</td><td>uint16_t</td><td>通信板错误码 </td></tr><tr><td>jonitboard_err</td><td>uint16_t</td><td>关节板错误码</td></tr><tr><td>tipboard_err</td><td>uint16_t</td><td>指尖板错误码</td></tr><tr><td>default5</td><td>uint16_t</td><td>保留值</td></tr><tr><td>default6</td><td>uint16_t</td><td>保留值</td></tr><tr><td>default7</td><td>uint16_t</td><td>保留值</td></tr><tr><td>FX </td><td>int8_t</td><td>指尖传感器x方向的合力值</td></tr><tr><td>FY</td><td>int8_t</td><td>指尖传感器y方向的合力值</td></tr><tr><td>FZ</td><td>uint8_t</td><td>指尖传感器z方向的合力值</td></tr><tr><td>forces[3*120]</td><td>uint8_t[3*120]</td><td>指尖传感器120个阵列点的 x、y、z方向的力值</td></tr><tr><td>temp[20]</td><td>uint8_t[20]</td><td>指尖传感器20个温度点的温度值</td></tr><tr><td>tempture</td><td>uint8_t</td><td>指尖传感器温度合值</td></tr><tr><td rowspan="11">TxPDO</td><td rowspan="11">index: 0x7001<br/>Subindex: 0</td><td>id</td><td>uint16_t</td><td>指关节ID</td></tr><tr><td>kp</td><td>int16_t</td><td>比例增益参数</td></tr><tr><td>ki</td><td>int16_t</td><td>积分系数</td></tr><tr><td>kd</td><td>int16_t</td><td>微分增益参数</td></tr><tr><td>position</td><td>float</td><td>目标位置</td></tr><tr><td>tor_max</td><td>uint16_t</td><td>指关节力矩上限</td></tr><tr><td>mode</td><td>uint16_t</td><td>指关节运动模式：（默认为3）<br/>1：并联模式<br/>2：串级模式<br/>3：位置模式（详见 4.2.3 控制模式说明）</td></tr><tr><td>res0</td><td>uint16_t</td><td>保留值</td></tr><tr><td>res1</td><td>uint16_t</td><td>保留值</td></tr><tr><td>res2</td><td>uint16_t</td><td>保留值</td></tr><tr><td>res3</td><td>uint16_t</td><td>保留值</td></tr></tbody></table>
 
 #### 4.2.2 RS485、CANFD实时控制协议
 
@@ -222,11 +226,41 @@ uint16_t crc16(const char *buf, int len) {
 
 上位机发送到手的指令帧：
 
-<table><colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup><tbody><tr><td colspan="2">帧字节</td><td>长度</td><td>数值</td><td>说明</td><td>类型</td><td></td></tr><tr><td colspan="2">帧头</td><td>2B</td><td>0x55AA</td><td>帧头</td><td>uint16_t</td><td></td></tr><tr><td colspan="2">源ID</td><td>1B</td><td>上位机ID</td><td>源ID</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">目的ID</td><td>1B</td><td>手ID | 0x80</td><td>目的ID</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">命令字</td><td>1B</td><td>0x02</td><td>命令字</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">数据段长度</td><td>2B</td><td></td><td>数据段长度</td><td>uint16_t</td><td></td></tr><tr><td rowspan="14" vertical-align="middle">数据段<br/>(24*12=288B)</td><td rowspan="11" vertical-align="middle">指关节0期望参数<br/>(24B)</td><td>2B</td><td></td><td>指关节id</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>kp比例增益参数</td><td>int16_t</td><td></td></tr><tr><td>2B</td><td></td><td>ki 积分系数</td><td>int16_t</td><td></td></tr><tr><td>2B</td><td></td><td>kd 微分增益参数</td><td>int16_t</td><td></td></tr><tr><td>4B</td><td></td><td>position 期望位置 （单位：弧度）</td><td>float</td><td></td></tr><tr><td>2B</td><td></td><td>力矩上限</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>指关节运动模式：（默认为3）<br/>1：并联模式<br/>2：串级模式<br/>3：位置模式</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res0 保留</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res1 保留</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res2 保留</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res3 保留</td><td>uint16_t</td><td></td></tr><tr><td>指关节1期望参数(24B)</td><td colspan="5">同指关节0</td></tr><tr><td>...</td><td colspan="5">...</td></tr><tr><td>指关节11期望参数(24B)</td><td colspan="5">同指关节0</td></tr><tr><td colspan="2">CRC</td><td>2B</td><td></td><td>从帧头到数据段所有字节的CRC</td><td>uint16_t</td><td></td></tr></tbody></table>
+<table><colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup><tbody><tr><td colspan="2">帧字节</td><td>长度</td><td>数值</td><td>说明</td><td>类型</td><td></td></tr><tr><td colspan="2">帧头</td><td>2B</td><td>0x55AA</td><td>帧头</td><td>uint16_t</td><td></td></tr><tr><td colspan="2">源ID</td><td>1B</td><td>上位机ID</td><td>源ID</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">目的ID</td><td>1B</td><td>手ID | 0x80</td><td>目的ID</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">命令字</td><td>1B</td><td>0x02</td><td>命令字</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">数据段长度</td><td>2B</td><td></td><td>数据段长度</td><td>uint16_t</td><td></td></tr><tr><td rowspan="14" vertical-align="middle">数据段<br/>(24*12=288B)</td><td rowspan="11" vertical-align="middle">指关节0期望参数<br/>(24B)</td><td>2B</td><td></td><td>指关节id</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>kp比例增益参数</td><td>int16_t</td><td></td></tr><tr><td>2B</td><td></td><td>ki 积分系数</td><td>int16_t</td><td></td></tr><tr><td>2B</td><td></td><td>kd 微分增益参数</td><td>int16_t</td><td></td></tr><tr><td>4B</td><td></td><td>position 期望位置 （单位：弧度）</td><td>float</td><td></td></tr><tr><td>2B</td><td></td><td>力矩上限</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>指关节运动模式：（默认为3）<br/>1：并联模式<br/>2：串级模式<br/>3：位置模式（详见 4.2.3 控制模式说明）</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res0 保留</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res1 保留</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res2 保留</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res3 保留</td><td>uint16_t</td><td></td></tr><tr><td>指关节1期望参数(24B)</td><td colspan="5">同指关节0</td></tr><tr><td>...</td><td colspan="5">...</td></tr><tr><td>指关节11期望参数(24B)</td><td colspan="5">同指关节0</td></tr><tr><td colspan="2">CRC</td><td>2B</td><td></td><td>从帧头到数据段所有字节的CRC</td><td>uint16_t</td><td></td></tr></tbody></table>
 
 手回复上位机的回复帧：
 
 <table><colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup><tbody><tr><td colspan="2">帧字节</td><td>长度</td><td>数值</td><td>说明</td><td>类型</td><td></td></tr><tr><td colspan="2">帧头</td><td>2B</td><td>0x55AA</td><td>帧头</td><td>uint16_t</td><td></td></tr><tr><td colspan="2">源ID</td><td>1B</td><td>手ID | 0x80</td><td>源ID</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">目的ID</td><td>1B</td><td>上位机ID</td><td>目的ID</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">命令字</td><td>1B</td><td>0x02</td><td>命令字</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">数据段长度</td><td>2B</td><td></td><td>数据段长度</td><td>uint16_t</td><td></td></tr><tr><td rowspan="23" vertical-align="middle">数据段<br/>(24*12+384*5=2208B)</td><td rowspan="12" vertical-align="middle">指关节0当前状态<br/>(24B)</td><td>1B</td><td></td><td>指关节id</td><td>uint8_t</td><td></td></tr><tr><td>1B</td><td></td><td>Sensor id</td><td>uint8_t</td><td></td></tr><tr><td>4B</td><td></td><td>当前位置 （单位：弧度）</td><td>float</td><td></td></tr><tr><td>2B</td><td></td><td>当前力矩</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>原始位置、控制模式</td><td>uint16_t</td><td>/* 高12bit存储原始位置(0~4096), 低4bit存储control_mode 高位在前低位在后 */</td></tr><tr><td>2B</td><td></td><td>温度</td><td>uint16_t</td><td> 高8bit存储掌板温度 低8bit存储关节板温度</td></tr><tr><td>2B</td><td></td><td>通讯板错误码</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>关节板错误码</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>指尖板错误码</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>default5</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>default6</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>default7</td><td>uint16_t</td><td></td></tr><tr><td>指关节1当前状态(24B)</td><td colspan="5">同指关节0</td></tr><tr><td>...</td><td colspan="5">...</td></tr><tr><td>指关节11当前状态(24B)</td><td colspan="5">同指关节0</td></tr><tr><td rowspan="6" vertical-align="middle">指尖传感器0x11数据<br/>(384B)</td><td>1B</td><td></td><td>FX x方向的合力值</td><td>int8_t</td><td></td></tr><tr><td>1B</td><td></td><td>FY y方向的合力值</td><td>int8_t</td><td></td></tr><tr><td>1B</td><td></td><td>FZ z方向的合力值</td><td>uint8_t</td><td></td></tr><tr><td>3*120B</td><td></td><td>120个阵列点的 x、y、z方向的力值</td><td>uint8_t</td><td></td></tr><tr><td>20B</td><td></td><td>20个温度点的温度值</td><td>uint8_t</td><td></td></tr><tr><td>1B</td><td></td><td>温度合值</td><td>uint8_t</td><td></td></tr><tr><td>...</td><td colspan="5">...</td></tr><tr><td>指尖传感器0x15数据(384B)</td><td colspan="5">同 指尖传感器0x11数据</td></tr><tr><td colspan="2">CRC</td><td>2B</td><td></td><td>从帧头到数据段所有字节的CRC</td><td>uint16_t</td><td></td></tr></tbody></table>
+
+#### 4.2.3 控制模式说明
+
+XHAND1 对外交付提供位置模式和串级（串联）模式两种控制模式，协议字段中的模式编号对应关系如下。
+
+| 模式编号 | 模式名称 | 控制结构 | 前馈力矩 | 说明 |
+|-|-|-|-|-|
+| 1 | 并联模式 | — | — | 底层模式，对外交付不提供 |
+| 2 | 串级（串联）模式 | 位置环 + 电流闭环 | 支持 | 高速工况下力矩刚度稳定，控制效果更贴近 MIT 模式 |
+| 3 | 位置模式（默认） | 定点 PD 位置环，输出直接作为 PWM | 不支持 | 默认参数下可近似视为仅含 Kp 项的 MIT 模式 |
+
+**位置模式**
+
+- 位置环为定点 PD 控制，出厂默认 Kp = 100、Kd = 0。
+- 位置环输出经低通滤波后直接作为 PWM 占空比，不经过电流环。
+- 积分项上限固定为 0，协议中的 Ki 字段不参与计算，下发无效。
+- 不支持力矩前馈。
+- 低速且 PWM 未饱和时，输出力矩大致随位置误差变化，可近似为不带阻尼、不带前馈的弹簧；高速时反电动势会降低同一位置误差对应的电流，PWM 饱和后该比例关系不再保持，力矩刚度随之改变。
+- 因此默认参数下的位置模式可以近似为仅含 Kp 项的 MIT 模式，正常工况下与 MIT 控制效果接近。
+
+**串级（串联）模式**
+
+- 在位置环基础上增加电流闭环，支持前馈力矩。
+- 可避免位置环在高速下产生力矩刚度偏差的情况，高速往复时的力矩一致性更好，控制效果可更贴近 MIT 控制模式。
+
+**补充说明**
+
+- 前馈力矩由单独的前馈模式提供，当前版本未开放；位置模式不支持前馈。
+- 运控侧通用做法是根据位置偏差计算实际要控制的力矩，整机模组提供的 MIT 控制模式中前馈项同样赋零，因此位置模式在多数工况下可等效为简化的 MIT 模式。
+
 
 ### 4.3 非实时传输协议
 
@@ -397,7 +431,7 @@ uint16_t crc16(const char *buf, int len) {
 
 ## **五、法律声明**
 
-1.本产品手册及其介绍我司（北京星动纪元科技有限公司）产品的文字、图形、照片等作品和配套软件作品，其著作权归我司所有。未经我司许可，任何单位或个人不得行使该著作权，具体包括但不限于，不得行使下列行为：
+1.本产品手册及其介绍我司（北京星动纪元科技股份有限公司）产品的文字、图形、照片等作品和配套软件作品，其著作权归我司所有。未经我司许可，任何单位或个人不得行使该著作权，具体包括但不限于，不得行使下列行为：
 
 （1）发表、登记、复制、传播、发行本产品手册或者其中的文字、图形、照片、软件；
 
@@ -405,7 +439,7 @@ uint16_t crc16(const char *buf, int len) {
 
 （3）知道或者应当知道本产品手册的内容、版式设计未经许可被删除或改变，仍然向公众提供。
 
-2.本产品手册中未公开的产品实施细节和经营信息属于我司（北京星动纪元科技有限公司）的商业秘密，未经我司许可，任何单位或个人不得实施侵犯我司前述商业秘密的行为。
+2.本产品手册中未公开的产品实施细节和经营信息属于我司（北京星动纪元科技股份有限公司）的商业秘密，未经我司许可，任何单位或个人不得实施侵犯我司前述商业秘密的行为。
 
 （1）以盗窃、贿赂、欺诈、胁迫、电子侵入或者其他不正当手段获取我司的上述商业秘密；
 

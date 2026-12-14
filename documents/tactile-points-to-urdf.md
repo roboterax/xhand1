@@ -29,7 +29,7 @@
 - `points_t30_transformed.json` - T30传感器点数据
 
   📎 [points_t30_transformed.json](<attachments/tactile-points-to-urdf/points_t30_transformed.json>)（0.0 MB）
-- `xhand_right.urdf` - URDF模型文件🔗下载链接: 📎 [XHAND1_URDF_MH2.25_20261118_MIT.zip](../downloads/XHAND1_URDF_MH2.25_20261118_MIT.zip)
+- `xhand_right.urdf` - URDF模型文件🔗下载链接：[XHAND1_URDF_MH2.25_20261118_MIT.zip](../downloads/XHAND1_URDF_MH2.25_20261118_MIT.zip)（MH2.25 版，2026-11-18）
 
 #### 步骤2：运行脚本
 

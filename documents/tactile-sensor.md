@@ -119,18 +119,16 @@ C++ 驱动库:
 
 添加触觉点到URDF的方法：[传感器点应用到URDF的说明文档](tactile-points-to-urdf.md)
 
-<table class="grid"><tr><td width="50%" valign="top"><p><b>右手：</b></p>📎 [points_t16_transformed.json](<attachments/tactile-sensor/points_t16_transformed.json>)（0.0 MB）📎 [points_t30_right_hand_transformed.json](<attachments/tactile-sensor/points_t30_right_hand_transformed.json>)（0.0 MB）<p></p></td><td width="50%" valign="top"><img src="images/tactile-sensor/P7USbIHVQog5gnxpD3JcpU0innb.png" alt="图片展示的是XHAND1触觉传感器的外观。主体为黑色，表面有红色和蓝色的触觉传感器，红色触觉传感器位于手指上，蓝色触觉传感器位于手掌处。传感器连接处有银色金属部分，整体设计紧凑，适合安装在机械臂等设备上。该图片与文档中“传感器读写与数据格式”部分相关，直观呈现了传感器的外观，便于理解其在实际应用中的形态。"></td></tr></table>
+<table class="grid"><tr><td width="50%" valign="top"><p><b>右手：</b></p>📎 [points_t16_transformed.json](<attachments/tactile-sensor/points_t16_transformed.json>)（0.0 MB）📎 [points_t30_right_hand_transformed.json](<attachments/tactile-sensor/points_t30_right_hand_transformed.json>)（0.0 MB）<p></p></td><td width="50%" valign="top"><img src="images/tactile-sensor/P7USbIHVQog5gnxpD3JcpU0innb.png" alt="这是XHAND1触觉传感器的左手机械结构三维渲染图，主体为深灰底色的机械掌体，掌面带有细密防滑纹理。四根并排的直立手指指尖区域覆盖醒目的红色点阵触觉感应单元，旁侧平放的独立指体指尖则带有蓝色点阵触觉感应单元，该图对应文档中左手触觉传感器的硬件形态说明，直观呈现了该传感器的指部触觉感应区域布局与外观结构特征。"></td></tr></table>
 
 
-<table class="grid"><tr><td width="50%" valign="top"><p><b>左手：</b></p>📎 [points_t16_transformed.json](<attachments/tactile-sensor/points_t16_transformed.json>)（0.0 MB）📎 [points_t30_left_hand_transformed.json](<attachments/tactile-sensor/points_t30_left_hand_transformed.json>)（0.0 MB）<p></p></td><td width="50%" valign="top"><img src="images/tactile-sensor/QkXAbZdyEou8y2xjzW0cHyYYnWg.png" alt="图片展示了XHAND1触觉传感器的彩色URDF模型。模型呈现黑色手套状结构，手指部分有蓝色和红色的触觉传感器，手指末端和手套底部有密集的红色点阵。该模型为方便在仿真环境中使用而提供，与文档中介绍XHAND1触觉传感器读写与数据格式，以及URDF模型相关内容相呼应，直观呈现了传感器在仿真环境中的外观。"></td></tr></table>
+<table class="grid"><tr><td width="50%" valign="top"><p><b>左手：</b></p>📎 [points_t16_transformed.json](<attachments/tactile-sensor/points_t16_transformed.json>)（0.0 MB）📎 [points_t30_left_hand_transformed.json](<attachments/tactile-sensor/points_t30_left_hand_transformed.json>)（0.0 MB）<p></p></td><td width="50%" valign="top"><img src="images/tactile-sensor/QkXAbZdyEou8y2xjzW0cHyYYnWg.png" alt="这张图展示了XHAND1触觉传感器对应的仿真三维模型，置于黑色背景的白色网格参考平面上。模型呈现为仿人手结构，四根直立手指的指尖区域带有醒目的蓝色点阵标识，侧置的拇指指尖则带有红色点阵标识，清晰标示出触觉感知的功能区域，其余主体结构以黑、白配色呈现。该可视化模型直观呈现了XHAND1 URDF模型的外观形态与触觉传感区域的分布特征，方便用户直观了解这款触觉传感器的仿真结构样式。"></td></tr></table>
 
 ### **URDF 模型**
 
 为方便在仿真环境中使用，我们提供了彩色的 XHAND1 URDF 模型。
 
-🔗下载链接: 📎 [XHAND1_URDF_MH2.25_20261118_MIT.zip](../downloads/XHAND1_URDF_MH2.25_20261118_MIT.zip)
-
-🆕 **最新 URDF**：请在 GitHub 项目页获取 [https://github.com/roboterax/xhand1](https://github.com/roboterax/xhand1)（上方 V1.3 为历史版本，保留备查）。
+🔗下载链接：[XHAND1_URDF_MH2.25_20261118_MIT.zip](../downloads/XHAND1_URDF_MH2.25_20261118_MIT.zip)（MH2.25 版，2026-11-18，MIT 许可；也可在 GitHub 项目页 [https://github.com/roboterax/xhand1](https://github.com/roboterax/xhand1) 的 Downloads 页面获取）
 
 
 ## 物理与仿真特性

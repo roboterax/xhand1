@@ -1,5 +1,18 @@
 # XHAND1 Product User Manual
 
+## **0. Revision History**
+
+| Version | Date | Changes |
+|-|-|-|
+| v1.0 | 9.6 | First complete version |
+| v1.1 | 10.15 | Updated the rated load in the specifications |
+| V2.0 | 2024/10/15 |  |
+| V3.0 | 2025/12/03 |  |
+| V4.0 | 2026/04/29 | Added the CANFD data link layer and application layer protocols |
+| V4.1 | 2026/12/10 | Added 4.2.3 Control modes: control structure and default parameters of position mode and cascade (series) mode, and how they relate to MIT mode |
+| V4.2 | 2026/12/14 | Updated specifications: maximum current 5A@24V, 120W; added the power adapter (48V, 3.34A, 180W MAX); index finger swing -10° to 10°; thumb joint 0 range 0° to 105° and joint 1 range -40° to 90°, with the joint range figure updated; fixed typos |
+
+
 ## **1. Product Overview**
 
 ### **1.1 Product description**
@@ -24,15 +37,6 @@ Each XHAND1 finger has a high-resolution tactile array sensor (more than 100 poi
 - **Teleoperation:** Apple Vision Pro teleoperation is free of charge. Meta Quest teleoperation and MANUS Pro gloves are available for a fee.
 - **Embedded development:** a standard evaluation application for the host computer supports debugging and embedded system development.
 
-## **2. Revision History**
-
-| Version | Date | Changes |
-|-|-|-|
-| v1.0 | 9.6 | First complete version |
-| v1.1 | 10.15 | Updated the rated load in the specifications |
-| V2.0 | 2024/10/15 |  |
-| V3.0 | 2025/12/03 |  |
-| V4.0 | 2026/04/29 | Added the CANFD data link layer and application layer protocols |
 
 ## **3. Technical Specifications**
 
@@ -59,14 +63,14 @@ Each XHAND1 finger has a high-resolution tactile array sensor (more than 100 poi
 
 ### **3.2 Dimensions and joint ranges**
 
-<table class="grid"><tr><td width="59%" valign="top"><img src="images/product-manual-en/ZyzDbHmW6o29STxjppLct7jZnvg.png" alt="XHAND1 dimension drawing: front, side and wrist flange views, in millimetres"></td><td width="41%" valign="top"><img src="../media/joint-range-en.png" alt="XHAND1 joint ranges: four fingers 0° to 110°, thumb bend -60° to 90° and 0° to 90°, thumb rotation 0° to 90°, index finger swing -10° to 10°"></td></tr></table>
+<table class="grid"><tr><td width="59%" valign="top"><img src="images/product-manual-en/ZyzDbHmW6o29STxjppLct7jZnvg.png" alt="XHAND1 dimension drawing: front, side and wrist flange views, in millimetres"></td><td width="41%" valign="top"><img src="../media/joint-range-en.png" alt="XHAND1 joint ranges: four fingers 0° to 110°, thumb bend -40° to 90° and 0° to 90°, thumb rotation 0° to 105°, index finger swing -10° to 10°"></td></tr></table>
 
 
 | Joint | Degrees |  | Radians |  | Notes |
 |-|-|-|-|-|-|
 |  | Min | Max | Min | Max |  |
-| 0 | 0 | 90 | 0 | 1.57 |  |
-| 1 | -60 | 90 | -1.05 | 1.57 |  |
+| 0 | 0 | 105 | 0 | 1.83 |  |
+| 1 | -40 | 90 | -0.70 | 1.57 |  |
 | 2 | 0 | 90 | 0 | 1.57 |  |
 | 3 | -10 | 10 | -0.175 | 0.175 |  |
 | 4 | 0 | 110 | 0 | 1.92 |  |
@@ -214,7 +218,7 @@ PDOs carry periodic data (1 ms cycle) that is updated in real time. There are re
 
 The PDO data is listed below. It must be aligned to 2 bytes.
 
-<table><colgroup><col/><col/><col/><col/><col/></colgroup><tbody><tr><td>Direction</td><td>Object</td><td>Data</td><td>Type</td><td>Name</td></tr><tr><td rowspan="18">RxPDO</td><td rowspan="18">index: 0x6001<br/>Subindex: 0</td><td>Cur_id</td><td>uint8_t</td><td>Finger joint ID</td></tr><tr><td>sensor_id</td><td>uint8_t</td><td>Fingertip pressure sensor ID</td></tr><tr><td>Current_pos</td><td>float</td><td>Current joint position, in radians</td></tr><tr><td>Cur_torq</td><td>uint16_t</td><td>Real-time joint torque (current)</td></tr><tr><td>raw_position</td><td>uint16_t</td><td>High 12 bits: raw position (0~4096); low 4 bits: control_mode. Most significant bits first</td></tr><tr><td>temperature</td><td>uint16_t</td><td>High 8 bits: palm board temperature; low 8 bits: joint board temperature</td></tr><tr><td>commboard_err</td><td>uint16_t</td><td>Communication board error code</td></tr><tr><td>jonitboard_err</td><td>uint16_t</td><td>Joint board error code</td></tr><tr><td>tipboard_err</td><td>uint16_t</td><td>Fingertip board error code</td></tr><tr><td>default5</td><td>uint16_t</td><td>Reserved</td></tr><tr><td>default6</td><td>uint16_t</td><td>Reserved</td></tr><tr><td>default7</td><td>uint16_t</td><td>Reserved</td></tr><tr><td>FX</td><td>int8_t</td><td>Resultant force of the fingertip sensor in the x direction</td></tr><tr><td>FY</td><td>int8_t</td><td>Resultant force of the fingertip sensor in the y direction</td></tr><tr><td>FZ</td><td>uint8_t</td><td>Resultant force of the fingertip sensor in the z direction</td></tr><tr><td>forces[3*120]</td><td>uint8_t[3*120]</td><td>Forces in the x, y and z directions at the 120 taxels of the fingertip sensor</td></tr><tr><td>temp[20]</td><td>uint8_t[20]</td><td>Temperatures at the 20 temperature points of the fingertip sensor</td></tr><tr><td>tempture</td><td>uint8_t</td><td>Combined temperature of the fingertip sensor</td></tr><tr><td rowspan="11">TxPDO</td><td rowspan="11">index: 0x7001<br/>Subindex: 0</td><td>id</td><td>uint16_t</td><td>Finger joint ID</td></tr><tr><td>kp</td><td>int16_t</td><td>Proportional gain</td></tr><tr><td>ki</td><td>int16_t</td><td>Integral gain</td></tr><tr><td>kd</td><td>int16_t</td><td>Derivative gain</td></tr><tr><td>position</td><td>float</td><td>Target position</td></tr><tr><td>tor_max</td><td>uint16_t</td><td>Joint torque limit</td></tr><tr><td>mode</td><td>uint16_t</td><td>Joint motion mode (default: 3)<br/>1: parallel mode<br/>2: cascade mode<br/>3: position mode</td></tr><tr><td>res0</td><td>uint16_t</td><td>Reserved</td></tr><tr><td>res1</td><td>uint16_t</td><td>Reserved</td></tr><tr><td>res2</td><td>uint16_t</td><td>Reserved</td></tr><tr><td>res3</td><td>uint16_t</td><td>Reserved</td></tr></tbody></table>
+<table><colgroup><col/><col/><col/><col/><col/></colgroup><tbody><tr><td>Direction</td><td>Object</td><td>Data</td><td>Type</td><td>Name</td></tr><tr><td rowspan="18">RxPDO</td><td rowspan="18">index: 0x6001<br/>Subindex: 0</td><td>Cur_id</td><td>uint8_t</td><td>Finger joint ID</td></tr><tr><td>sensor_id</td><td>uint8_t</td><td>Fingertip pressure sensor ID</td></tr><tr><td>Current_pos</td><td>float</td><td>Current joint position, in radians</td></tr><tr><td>Cur_torq</td><td>uint16_t</td><td>Real-time joint torque (current)</td></tr><tr><td>raw_position</td><td>uint16_t</td><td>High 12 bits: raw position (0~4096); low 4 bits: control_mode. Most significant bits first</td></tr><tr><td>temperature</td><td>uint16_t</td><td>High 8 bits: palm board temperature; low 8 bits: joint board temperature</td></tr><tr><td>commboard_err</td><td>uint16_t</td><td>Communication board error code</td></tr><tr><td>jonitboard_err</td><td>uint16_t</td><td>Joint board error code</td></tr><tr><td>tipboard_err</td><td>uint16_t</td><td>Fingertip board error code</td></tr><tr><td>default5</td><td>uint16_t</td><td>Reserved</td></tr><tr><td>default6</td><td>uint16_t</td><td>Reserved</td></tr><tr><td>default7</td><td>uint16_t</td><td>Reserved</td></tr><tr><td>FX</td><td>int8_t</td><td>Resultant force of the fingertip sensor in the x direction</td></tr><tr><td>FY</td><td>int8_t</td><td>Resultant force of the fingertip sensor in the y direction</td></tr><tr><td>FZ</td><td>uint8_t</td><td>Resultant force of the fingertip sensor in the z direction</td></tr><tr><td>forces[3*120]</td><td>uint8_t[3*120]</td><td>Forces in the x, y and z directions at the 120 taxels of the fingertip sensor</td></tr><tr><td>temp[20]</td><td>uint8_t[20]</td><td>Temperatures at the 20 temperature points of the fingertip sensor</td></tr><tr><td>tempture</td><td>uint8_t</td><td>Combined temperature of the fingertip sensor</td></tr><tr><td rowspan="11">TxPDO</td><td rowspan="11">index: 0x7001<br/>Subindex: 0</td><td>id</td><td>uint16_t</td><td>Finger joint ID</td></tr><tr><td>kp</td><td>int16_t</td><td>Proportional gain</td></tr><tr><td>ki</td><td>int16_t</td><td>Integral gain</td></tr><tr><td>kd</td><td>int16_t</td><td>Derivative gain</td></tr><tr><td>position</td><td>float</td><td>Target position</td></tr><tr><td>tor_max</td><td>uint16_t</td><td>Joint torque limit</td></tr><tr><td>mode</td><td>uint16_t</td><td>Joint motion mode (default: 3)<br/>1: parallel mode<br/>2: cascade mode<br/>3: position mode (see 4.2.3 Control modes)</td></tr><tr><td>res0</td><td>uint16_t</td><td>Reserved</td></tr><tr><td>res1</td><td>uint16_t</td><td>Reserved</td></tr><tr><td>res2</td><td>uint16_t</td><td>Reserved</td></tr><tr><td>res3</td><td>uint16_t</td><td>Reserved</td></tr></tbody></table>
 
 #### 4.2.2 RS485 and CANFD real-time control protocol
 
@@ -222,11 +226,41 @@ Real-time transfer with a 12 ms cycle. The host computer sends the target parame
 
 Command frame, host to hand:
 
-<table><colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup><tbody><tr><td colspan="2">Field</td><td>Length</td><td>Value</td><td>Description</td><td>Type</td><td></td></tr><tr><td colspan="2">Frame header</td><td>2B</td><td>0x55AA</td><td>Frame header</td><td>uint16_t</td><td></td></tr><tr><td colspan="2">Source ID</td><td>1B</td><td>Host ID</td><td>Source ID</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">Destination ID</td><td>1B</td><td>Hand ID | 0x80</td><td>Destination ID</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">Command word</td><td>1B</td><td>0x02</td><td>Command word</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">Data segment length</td><td>2B</td><td></td><td>Data segment length</td><td>uint16_t</td><td></td></tr><tr><td rowspan="14" vertical-align="middle">Data segment<br/>(24*12 = 288B)</td><td rowspan="11" vertical-align="middle">Joint 0 target parameters<br/>(24B)</td><td>2B</td><td></td><td>Joint ID</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>kp: proportional gain</td><td>int16_t</td><td></td></tr><tr><td>2B</td><td></td><td>ki: integral gain</td><td>int16_t</td><td></td></tr><tr><td>2B</td><td></td><td>kd: derivative gain</td><td>int16_t</td><td></td></tr><tr><td>4B</td><td></td><td>position: target position (in radians)</td><td>float</td><td></td></tr><tr><td>2B</td><td></td><td>Torque limit</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>Joint motion mode (default: 3)<br/>1: parallel mode<br/>2: cascade mode<br/>3: position mode</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res0: reserved</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res1: reserved</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res2: reserved</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res3: reserved</td><td>uint16_t</td><td></td></tr><tr><td>Joint 1 target parameters (24B)</td><td colspan="5">Same as joint 0</td></tr><tr><td>...</td><td colspan="5">...</td></tr><tr><td>Joint 11 target parameters (24B)</td><td colspan="5">Same as joint 0</td></tr><tr><td colspan="2">CRC</td><td>2B</td><td></td><td>CRC of all bytes from the frame header to the end of the data segment</td><td>uint16_t</td><td></td></tr></tbody></table>
+<table><colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup><tbody><tr><td colspan="2">Field</td><td>Length</td><td>Value</td><td>Description</td><td>Type</td><td></td></tr><tr><td colspan="2">Frame header</td><td>2B</td><td>0x55AA</td><td>Frame header</td><td>uint16_t</td><td></td></tr><tr><td colspan="2">Source ID</td><td>1B</td><td>Host ID</td><td>Source ID</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">Destination ID</td><td>1B</td><td>Hand ID | 0x80</td><td>Destination ID</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">Command word</td><td>1B</td><td>0x02</td><td>Command word</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">Data segment length</td><td>2B</td><td></td><td>Data segment length</td><td>uint16_t</td><td></td></tr><tr><td rowspan="14" vertical-align="middle">Data segment<br/>(24*12 = 288B)</td><td rowspan="11" vertical-align="middle">Joint 0 target parameters<br/>(24B)</td><td>2B</td><td></td><td>Joint ID</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>kp: proportional gain</td><td>int16_t</td><td></td></tr><tr><td>2B</td><td></td><td>ki: integral gain</td><td>int16_t</td><td></td></tr><tr><td>2B</td><td></td><td>kd: derivative gain</td><td>int16_t</td><td></td></tr><tr><td>4B</td><td></td><td>position: target position (in radians)</td><td>float</td><td></td></tr><tr><td>2B</td><td></td><td>Torque limit</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>Joint motion mode (default: 3)<br/>1: parallel mode<br/>2: cascade mode<br/>3: position mode (see 4.2.3 Control modes)</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res0: reserved</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res1: reserved</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res2: reserved</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>res3: reserved</td><td>uint16_t</td><td></td></tr><tr><td>Joint 1 target parameters (24B)</td><td colspan="5">Same as joint 0</td></tr><tr><td>...</td><td colspan="5">...</td></tr><tr><td>Joint 11 target parameters (24B)</td><td colspan="5">Same as joint 0</td></tr><tr><td colspan="2">CRC</td><td>2B</td><td></td><td>CRC of all bytes from the frame header to the end of the data segment</td><td>uint16_t</td><td></td></tr></tbody></table>
 
 Reply frame, hand to host:
 
 <table><colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup><tbody><tr><td colspan="2">Field</td><td>Length</td><td>Value</td><td>Description</td><td>Type</td><td></td></tr><tr><td colspan="2">Frame header</td><td>2B</td><td>0x55AA</td><td>Frame header</td><td>uint16_t</td><td></td></tr><tr><td colspan="2">Source ID</td><td>1B</td><td>Hand ID | 0x80</td><td>Source ID</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">Destination ID</td><td>1B</td><td>Host ID</td><td>Destination ID</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">Command word</td><td>1B</td><td>0x02</td><td>Command word</td><td>uint8_t</td><td></td></tr><tr><td colspan="2">Data segment length</td><td>2B</td><td></td><td>Data segment length</td><td>uint16_t</td><td></td></tr><tr><td rowspan="23" vertical-align="middle">Data segment<br/>(24*12 + 384*5 = 2208B)</td><td rowspan="12" vertical-align="middle">Joint 0 current state<br/>(24B)</td><td>1B</td><td></td><td>Joint ID</td><td>uint8_t</td><td></td></tr><tr><td>1B</td><td></td><td>Sensor ID</td><td>uint8_t</td><td></td></tr><tr><td>4B</td><td></td><td>Current position (in radians)</td><td>float</td><td></td></tr><tr><td>2B</td><td></td><td>Current torque</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>Raw position and control mode</td><td>uint16_t</td><td>High 12 bits: raw position (0~4096); low 4 bits: control_mode. Most significant bits first</td></tr><tr><td>2B</td><td></td><td>Temperature</td><td>uint16_t</td><td>High 8 bits: palm board temperature; low 8 bits: joint board temperature</td></tr><tr><td>2B</td><td></td><td>Communication board error code</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>Joint board error code</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>Fingertip board error code</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>default5</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>default6</td><td>uint16_t</td><td></td></tr><tr><td>2B</td><td></td><td>default7</td><td>uint16_t</td><td></td></tr><tr><td>Joint 1 current state (24B)</td><td colspan="5">Same as joint 0</td></tr><tr><td>...</td><td colspan="5">...</td></tr><tr><td>Joint 11 current state (24B)</td><td colspan="5">Same as joint 0</td></tr><tr><td rowspan="6" vertical-align="middle">Fingertip sensor 0x11 data<br/>(384B)</td><td>1B</td><td></td><td>FX: resultant force in the x direction</td><td>int8_t</td><td></td></tr><tr><td>1B</td><td></td><td>FY: resultant force in the y direction</td><td>int8_t</td><td></td></tr><tr><td>1B</td><td></td><td>FZ: resultant force in the z direction</td><td>uint8_t</td><td></td></tr><tr><td>3*120B</td><td></td><td>Forces in the x, y and z directions at the 120 taxels</td><td>uint8_t</td><td></td></tr><tr><td>20B</td><td></td><td>Temperatures at the 20 temperature points</td><td>uint8_t</td><td></td></tr><tr><td>1B</td><td></td><td>Combined temperature</td><td>uint8_t</td><td></td></tr><tr><td>...</td><td colspan="5">...</td></tr><tr><td>Fingertip sensor 0x15 data (384B)</td><td colspan="5">Same as fingertip sensor 0x11</td></tr><tr><td colspan="2">CRC</td><td>2B</td><td></td><td>CRC of all bytes from the frame header to the end of the data segment</td><td>uint16_t</td><td></td></tr></tbody></table>
+
+#### 4.2.3 Control modes
+
+XHAND1 as delivered provides two control modes: position mode and cascade (series) mode. The mode numbers used in the protocol fields are as follows.
+
+| Mode number | Mode | Control structure | Feed-forward torque | Description |
+|-|-|-|-|-|
+| 1 | Parallel mode | — | — | Low-level mode, not available in delivered hands |
+| 2 | Cascade (series) mode | Position loop + closed current loop | Supported | Stable torque stiffness at high speed; behaves closer to MIT mode |
+| 3 | Position mode (default) | Fixed-point PD position loop; output used directly as PWM | Not supported | With default parameters, roughly an MIT mode with only the Kp term |
+
+**Position mode**
+
+- The position loop is a fixed-point PD controller. Factory defaults: Kp = 100, Kd = 0.
+- The position-loop output is low-pass filtered and used directly as the PWM duty cycle. There is no current loop.
+- The integral term is limited to 0, so the Ki field in the protocol is not used. Values sent in it have no effect.
+- Feed-forward torque is not supported.
+- At low speed and while the PWM is not saturated, the output torque roughly follows the position error, so the joint behaves approximately like a spring with no damping and no feed-forward. At high speed, back-EMF reduces the current for the same position error, and once the PWM saturates this proportional relationship no longer holds, so the torque stiffness changes.
+- With the default parameters, position mode can therefore be treated as an MIT mode with only the Kp term. Under normal conditions it behaves close to MIT control.
+
+**Cascade (series) mode**
+
+- Adds a closed current loop to the position loop and supports feed-forward torque.
+- It avoids the torque-stiffness deviation of the position loop at high speed, gives more consistent torque during fast back-and-forth motion, and can behave closer to MIT control.
+
+**Notes**
+
+- Feed-forward torque is provided by a separate feed-forward mode, which is not available in the current version. Position mode does not support feed-forward.
+- In motion control, the usual practice is to compute the torque to apply from the position error, and the MIT control mode of the robot modules also sets the feed-forward term to zero. Position mode can therefore be treated as a simplified MIT mode in most conditions.
+
 
 ### 4.3 Non-real-time protocol
 

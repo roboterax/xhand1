@@ -218,5 +218,25 @@
     "updated": "2026-12-10",
     "revision": null,
     "nav_title": "Open datasets"
+  },
+  {
+    "slug": "simulation-en",
+    "base": "simulation",
+    "title": "Simulation & Sim-to-Real for XHAND1",
+    "category": "research",
+    "lang": "EN",
+    "updated": "2026-12-17",
+    "revision": null,
+    "nav_title": "Simulation & sim-to-real"
+  },
+  {
+    "slug": "simulation",
+    "base": "simulation",
+    "title": "XHAND1 仿真与 Sim-to-Real",
+    "category": "research",
+    "lang": "中文",
+    "updated": "2026-12-17",
+    "revision": null,
+    "nav_title": "Simulation & sim-to-real"
   }
 ]

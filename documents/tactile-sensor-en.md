@@ -159,7 +159,7 @@ The elastic outer layer is made of a hyperelastic material. For high-fidelity ph
 
 ### Tactile Simulation Support
 
-We are working with mainstream simulation platforms to provide out-of-the-box tactile simulation. Official support for the XHAND1 tactile sensor is expected in NVIDIA Isaac Sim 5.2.
+A dedicated XHAND1 tactile simulator, provided by the tactile sensor vendor, is coming soon.
 
 
 ## Q&A

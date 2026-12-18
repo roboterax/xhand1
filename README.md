@@ -11,6 +11,7 @@ XHAND1 is a fully direct-driven, five-finger dexterous hand by RobotEra, with 12
 - **Fully direct drive.** 12 gear-driven, force-controlled joint modules; back-drive damping ≤ 0.1 Nm, so the hand can be moved by hand for kinesthetic teaching.
 - **Three-dimensional tactile sensing.** A 12 × 10 tactile array wraps 270° around each fingertip and measures normal and tangential (X/Y) forces.
 - **Built for learning.** MIT-licensed URDF, tactile point coordinates aligned to the URDF, and official teleoperation pipelines for Apple Vision Pro, Meta Quest and MANUS gloves.
+- **Sim-to-real ready.** Open Isaac Gym environments and actuator parameters (DexScrew), a published fingertip material model, and current-to-torque calibration curves (DexManip) — see [Simulation & sim-to-real](#simulation--sim-to-real).
 
 ## Specifications
 
@@ -35,6 +36,22 @@ XHAND1 is a fully direct-driven, five-finger dexterous hand by RobotEra, with 12
 
 <p class="note">From the XHAND1 datasheet (MH2.25). Dimensions measured with the hand placed flat; repeatability measured under load. Full parameters: <a href="documents/product-manual-en.md">Product User Manual</a>.</p>
 
+## Simulation & sim-to-real
+
+Policies for XHAND1 have been trained purely in simulation and deployed zero-shot on the real hand. What you can use today:
+
+| Resource | What it gives you | Get it |
+| --- | --- | --- |
+| **URDF** (left / right, MIT) | Kinematics, inertias, meshes | [Downloads](DOWNLOADS.md) |
+| **DexScrew environments** — UC Berkeley | Isaac Gym screwdriver and nut-bolt tasks, XHAND1 asset, actuator values (PD 3 / 0.01 with ±10% randomization), trained policies | [Code (MIT)](https://github.com/x-robotics-lab/dexscrew) |
+| **Fingertip material model** | Mooney-Rivlin C10 −0.03215 · C01 0.148075 · C11 0.002175 MPa; ≈ 1.83 MPa linear in the contact range | [Curve data](documents/attachments/simulation/fingertip-rubber-mooney-rivlin.csv) |
+| **Current-to-torque calibration** — DexManip, ByteDance Seed | Real current vs fingertip force and simulated torque vs force, digitized from the paper (no code released) | [Curves](documents/simulation-en.md#torque-current-force-and-torque-force-curves) |
+| **Dedicated tactile simulator** | Tactile simulation for XHAND1, provided by the tactile sensor vendor | **Coming soon** |
+
+<p align="center"><img src="documents/images/simulation/dexmanip-current-vs-force.svg" alt="XHAND1 motor current versus fingertip force, digitized from DexManip" width="420"> <img src="documents/images/simulation/fingertip-rubber-mooney-rivlin.svg" alt="XHAND1 fingertip rubber Mooney-Rivlin stress-strain curve" width="420"></p>
+
+Full details, parameter tables and CSV data: [Simulation & Sim-to-Real](documents/simulation-en.md) ([中文](documents/simulation.md)).
+
 ## Documentation
 
 | Document | English | 中文 |
@@ -46,6 +63,7 @@ XHAND1 is a fully direct-driven, five-finger dexterous hand by RobotEra, with 12
 | **Tactile points → URDF** — visualizing taxels on the URDF model | [Guide](documents/tactile-points-to-urdf-en.md) | [说明文档](documents/tactile-points-to-urdf.md) |
 | **Unitree G1 integration** — mounting, wiring and control on G1 | [Integration Guide](documents/g1-integration-en.md) | [联合调试说明](documents/g1-integration.md) |
 | **Teleoperation** — Meta Quest · Apple Vision Pro · MANUS | [Quest](documents/teleop-meta-quest-en.md) · [AVP](documents/teleop-avp-en.md) · [MANUS](documents/teleop-manus-en.md) | [Quest](documents/teleop-meta-quest.md) · [AVP](documents/teleop-avp.md) · [MANUS](documents/teleop-manus.md) |
+| **Simulation & sim-to-real** — environments, actuator parameters, tactile model, current-to-torque curves | [Simulation](documents/simulation-en.md) | [仿真与 Sim-to-Real](documents/simulation.md) |
 | **Research guide** — capabilities, resources and published work | [Research Guide](documents/research-guide-en.md) | [研究使用指南](documents/research-guide.md) |
 | **Open datasets** — public real-robot and simulation data for XHAND1 | [Open Datasets](documents/open-datasets-en.md) | [开源数据集](documents/open-datasets.md) |
 | **Flange & mounting drawings** — robot-arm adapters (Franka, UR, xArm, Realman, Unitree G1), shared by XHAND1 and XHAND1 Pro | [Drawings](documents/flange-drawings-en.md) · [ZIP](downloads/XHAND_flange_drawings.zip) | [法兰图纸](documents/flange-drawings.md) |
